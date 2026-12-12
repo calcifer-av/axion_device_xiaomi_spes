@@ -1,0 +1,10 @@
+// SukiSU Nova manager (matches the built-in SukiSU Nova kernel driver)
+android_app_import {
+    name: "SukiSUNova",
+    apk: "SukiSUNova.apk",
+    presigned: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}

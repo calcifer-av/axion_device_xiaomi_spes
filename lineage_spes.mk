@@ -11,7 +11,10 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from spes/spesn device
 $(call inherit-product, device/xiaomi/spes/device.mk)
 
-# Inherit some common PixelOS stuff.
+# AxionOS
+TARGET_DISABLE_EPPE := true
+
+# Inherit some common AxionOS stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 TARGET_SCREEN_HEIGHT := 2400
 TARGET_SCREEN_WIDTH := 1080
@@ -36,8 +39,12 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildFingerprint=Redmi/spes_global/spes:13/TKQ1.221114.001/V816.0.11.0.TGKMIXM:user/release-keys \
     DeviceProduct=$(PRODUCT_SYSTEM_NAME)
 
-
-# MistOS
-MISTOS_MAINTAINER := calcifer-av
-WITH_GMS := false
+# AxionOS
+AXION_MAINTAINER := calcifer-av
+AXION_PROCESSOR := Snapdragon_680
+AXION_CAMERA_REAR_INFO := 50,8,2,2
+AXION_CAMERA_FRONT_INFO := 13
 TARGET_ENABLE_BLUR := true
+
+# Root manager (SukiSU Nova, includes SUSFS settings)
+PRODUCT_PACKAGES += SukiSUNova
